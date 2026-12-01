@@ -4,178 +4,143 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ETIQUETA DE VERIFICACIÓN DE GOOGLE -->
-  <meta name="google-site-verification" content="googleb351e01797a2db32" />
-
-  <!-- SEO PRINCIPAL PARA GOOGLE -->
-  <title>Calculadora Solar para Cuba | Calcula Vatios, Inversores y Plantas</title>
-  <meta name="description" content="Herramienta gratuita para calcular el consumo en vatios y horas de respaldo para tu hogar en Cuba. Elige la estación de energía, inversor o batería exacta sin gastar de más.">
-  <meta name="keywords" content="calculadora solar cuba, plantas electricas cuba, inversores cuba, ecoflow cuba, baterias lifepo4 cuba, apagones cuba energia, envios plantas cuba hialeah">
-  <meta name="author" content="SolarCuba Soporte">
+  <!-- SEO PRINCIPAL PARA POSICIONAR EN GOOGLE -->
+  <title>Calculadora Solar y Sistemas Fotovoltaicos | Dimensiona tu Energía Solar</title>
+  <meta name="description" content="Calcula tus paneles solares, inversor y baterías según tu consumo eléctrico. Guía práctica de dimensionamiento fotovoltaico y asesoría técnica solar.">
+  <meta name="keywords" content="calculadora solar, calcular paneles solares, dimensionar sistema fotovoltaico, inversor y baterias solares, energia solar hogar">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://solarcuba2026.github.io/solar-cuba/">
 
-  <!-- VISTA PREVIA EN SOCIAL -->
-  <meta property="og:title" content="Calculadora & Asesoría Solar para Cuba">
-  <meta property="og:description" content="Calcula la potencia exacta que necesita la casa de tu familia en Cuba antes de comprar o enviar un inversor o planta.">
+  <!-- VISTA PREVIA AL COMPARTIR EN REDES -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://solarcuba2026.github.io/solar-cuba/">
+  <meta property="og:title" content="Calculadora Solar y Dimensionamiento Fotovoltaico">
+  <meta property="og:description" content="Calcula fácilmente el consumo de tus equipos y estima los paneles, baterías e inversor que necesitas.">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 text-gray-800 font-sans">
-
-  <!-- ENCABEZADO / NAVBAR -->
-  <header class="bg-blue-900 text-white p-4 shadow-lg sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <h1 class="text-xl font-bold flex items-center gap-2">
-        ☀️ SolarCuba <span class="text-xs bg-yellow-500 text-black px-2 py-0.5 rounded-full font-semibold">100% Gratis</span>
-      </h1>
-      <a href="#contacto" class="bg-yellow-500 hover:bg-yellow-400 text-blue-950 font-bold px-3 py-1.5 rounded-lg text-sm transition">
-        Asesoría QvaPay
-      </a>
-    </div>
-  </header>
-
-  <!-- BANNER PRINCIPAL -->
-  <section class="bg-gradient-to-b from-blue-900 to-blue-800 text-white py-10 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">Calcula el Equipo Solar Exacto para Tu Familia en Cuba</h2>
-      <p class="text-blue-200 text-sm sm:text-base mb-6">Calcula el consumo en vatios, las horas de respaldo en apagones y conoce qué estación de energía o inversor comprar sin gastar de más.</p>
-    </div>
-  </section>
-
-  <!-- CALCULADORA DE CARGAS -->
-  <main class="max-w-3xl mx-auto p-4 -mt-6">
-    <div class="bg-white rounded-2xl shadow-xl p-5 sm:p-8 border border-gray-100">
-      <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">⚡ 1. Selecciona los equipos a respaldar</h3>
-      
-      <div class="space-y-4">
-        <!-- Refrigerador -->
-        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
-          <div>
-            <span class="font-bold text-gray-800">❄️ Refrigerador / Frigidaire</span>
-            <p class="text-xs text-gray-500">Consumo medio: ~150W</p>
-          </div>
-          <input type="checkbox" id="refri" class="w-6 h-6 text-blue-600 rounded focus:ring-blue-500 cursor-pointer" onchange="calcularEnergia()">
-        </div>
-
-        <!-- Ventiladores -->
-        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
-          <div>
-            <span class="font-bold text-gray-800">🌀 Ventilador (1 a 2 unidades)</span>
-            <p class="text-xs text-gray-500">Consumo medio: ~60W c/u</p>
-          </div>
-          <input type="checkbox" id="vent" class="w-6 h-6 text-blue-600 rounded focus:ring-blue-500 cursor-pointer" onchange="calcularEnergia()">
-        </div>
-
-        <!-- Luces LED -->
-        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
-          <div>
-            <span class="font-bold text-gray-800">💡 Luces LED de la casa</span>
-            <p class="text-xs text-gray-500">Consumo medio: ~30W total</p>
-          </div>
-          <input type="checkbox" id="luces" class="w-6 h-6 text-blue-600 rounded focus:ring-blue-500 cursor-pointer" onchange="calcularEnergia()">
-        </div>
-
-        <!-- TV y Router -->
-        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
-          <div>
-            <span class="font-bold text-gray-800">📺 TV + Router WiFi</span>
-            <p class="text-xs text-gray-500">Consumo medio: ~80W</p>
-          </div>
-          <input type="checkbox" id="tv" class="w-6 h-6 text-blue-600 rounded focus:ring-blue-500 cursor-pointer" onchange="calcularEnergia()">
-        </div>
-      </div>
-
-      <!-- RESULTADOS -->
-      <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-xl">
-        <h4 class="font-bold text-blue-900 mb-1 text-sm uppercase">Resultado Estimado:</h4>
-        <div class="flex justify-between items-center text-lg sm:text-xl font-extrabold text-blue-950">
-          <span>Potencia requerida:</span>
-          <span id="vatiosTotales" class="text-blue-600">0 W</span>
-        </div>
-        <p id="recomendacionText" class="text-xs sm:text-sm text-gray-600 mt-2">Selecciona al menos un equipo para ver la sugerencia de compra recomendada.</p>
-      </div>
-    </div>
-
-    <!-- GUÍA DE INSTALACIÓN SEGURA -->
-    <section class="mt-8 bg-white rounded-2xl shadow-xl p-5 sm:p-8 border border-gray-100">
-      <h3 class="text-xl font-bold text-gray-900 mb-3">🛡️ Guía Rápida para Instalación Segura en Cuba</h3>
-      <ul class="space-y-3 text-sm text-gray-600">
-        <li class="flex items-start gap-2">
-          <span class="text-red-500 font-bold">⚠️</span>
-          <span><b>Desconecta la breaker principal:</b> Nunca conectes un inversor o planta a la red de la casa sin bajar la breaker del metro para evitar retroalimentar la calle cuando regrese el fluido eléctrico.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-green-500 font-bold">✔️</span>
-          <span><b>Calibre de cable AWG recomendados:</b> Para inversores de 12V/24V a baterías, usa cables gruesos (#6 AWG o #4 AWG) para evitar sobrecalentamientos y pérdida de energía.</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ PARA SEO) -->
-    <section class="mt-8 bg-white rounded-2xl shadow-xl p-5 sm:p-8 border border-gray-100">
-      <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">❓ Preguntas Frecuentes sobre Energía Solar en Cuba</h3>
-      
-      <div class="space-y-4 text-sm text-gray-700">
-        <div>
-          <h4 class="font-bold text-blue-900">¿Cuántos vatios consume un refrigerador medio en Cuba?</h4>
-          <p class="text-gray-600 mt-1">Un refrigerador doméstico tradicional consume en promedio unos 150W de potencia de trabajo, aunque al arrancar el compresor puede demandar un pico superior. Por eso se recomienda un inversor o estación de al menos 300W a 500W dedicados solo a este equipo.</p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-blue-900">¿Qué inversor o planta necesito para soportar apagones prolongados?</h4>
-          <p class="text-gray-600 mt-1">Depende estrictamente de lo que desees encender. Para cubrir elementos básicos (luces LED, ventiladores, router Wi-Fi y cargar teléfonos), una estación portátil de 300W a 600W es suficiente. Si deseas sumar el refrigerador, se recomienda un sistema de 1000W en adelante.</p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-blue-900">¿Cómo calcular el consumo total de mi casa de forma sencilla?</h4>
-          <p class="text-gray-600 mt-1">Debes sumar la potencia en vatios (W) de cada electrodoméstico que planeas mantener encendido de forma simultánea durante un apagón. Nuestra calculadora superior hace este cálculo de forma automática para ahorrarte errores.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN DE ASESORÍA Y PAGOS CON QR DE QVAPAY (55 USD) -->
-    <section id="contacto" class="mt-8 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-2xl shadow-xl p-6 text-center text-blue-950">
-      <h3 class="text-xl font-extrabold mb-2">¿Necesitas un diagrama de instalación o análisis a la medida?</h3>
-      <p class="text-sm font-medium mb-4">Realiza el pago de la asesoría profesional por <b>$55 USD</b> escaneando el código QR o haciendo clic en el botón. <b>Deja tu correo electrónico en los comentarios de la transferencia</b> para enviarte la respuesta detallada de forma privada.</p>
-      
-      <!-- CONTENEDOR DEL QR DE QVAPAY -->
-      <div class="bg-white p-4 rounded-2xl shadow-md inline-block mb-4">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://qvapay.com/pay/pacpumremedioszjdp436" alt="QR QvaPay SolarCuba" class="mx-auto rounded-lg">
-        <span class="text-xs text-gray-500 font-semibold mt-2 block">QvaPay: @pacpumremedioszjdp436</span>
-      </div>
-
-      <div>
-        <a href="https://qvapay.com/pay/pacpumremedioszjdp436" target="_blank" class="inline-block bg-blue-900 hover:bg-blue-950 text-white font-bold px-6 py-3 rounded-xl shadow-md transition text-sm">
-          Pagar Asesoría ($55 USD) por QvaPay
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- LÓGICA DE LA CALCULADORA -->
-  <script>
-    function calcularEnergia() {
-      let vatios = 0;
-      if (document.getElementById('refri').checked) vatios += 150;
-      if (document.getElementById('vent').checked) vatios += 60;
-      if (document.getElementById('luces').checked) vatios += 30;
-      if (document.getElementById('tv').checked) vatios += 80;
-
-      document.getElementById('vatiosTotales').innerText = vatios + " W";
-
-      let rec = document.getElementById('recomendacionText');
-      if (vatios === 0) {
-        rec.innerText = "Selecciona al menos un equipo para ver la sugerencia de compra recomendada.";
-      } else if (vatios <= 150) {
-        rec.innerText = "Recomendación: Estación de energía portátil de 300W a 600W (Ejemplo: EcoFlow River 2 o Bluetti EB3A).";
-      } else if (vatios <= 350) {
-        rec.innerText = "Recomendación: Estación de 1000W o Inversor de onda pura de 1200W con batería LiFePO4 de 100Ah.";
-      } else {
-        rec.innerText = "Recomendación: Sistema de Inversor de 2000W o superior a 24V con arreglo de paneles de 400W mínimo.";
-      }
-    }
+  <!-- DATOS ESTRUCTURADOS PARA GOOGLE -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora Solar Fotovoltaica",
+    "url": "https://solarcuba2026.github.io/solar-cuba/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "Herramienta para calcular el consumo diario en Wh y estimar paneles solares, inversores y baterías."
+  }
   </script>
 
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; line-height: 1.6; padding: 20px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { text-align: center; padding: 35px 20px; background: linear-gradient(135deg, #172554, #0f172a); border-radius: 16px; border: 1px solid #1e3a8a; margin-bottom: 28px; }
+    h1 { font-size: 2rem; color: #facc15; margin-bottom: 10px; }
+    .subtitle { color: #cbd5e1; max-width: 720px; margin: 0 auto; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 24px; }
+    h2 { color: #38bdf8; font-size: 1.35rem; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
+    .btn { display: inline-block; background: #eab308; color: #0f172a; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: #ca8a04; }
+    .btn-pay { display: inline-block; background: #0284c7; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 10px; }
+    .btn-pay:hover { background: #0369a1; }
+    .results { margin-top: 20px; padding: 18px; background: #0f172a; border: 1px solid #38bdf8; border-radius: 12px; display: none; }
+    .results p { margin-bottom: 8px; color: #e2e8f0; }
+    .highlight { color: #4ade80; font-weight: bold; }
+    .qr-img { width: 170px; height: 170px; background: #fff; padding: 10px; border-radius: 12px; margin: 14px auto 0; display: block; }
+    .advisory-center { text-align: center; }
+    footer { text-align: center; color: #94a3b8; font-size: 0.85rem; padding: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Calculadora Solar y Dimensionamiento Fotovoltaico</h1>
+      <p class="subtitle">Estima tu consumo eléctrico diario y calcula de forma orientativa la potencia de paneles solares, baterías e inversor para tu hogar o proyecto.</p>
+    </header>
+
+    <section class="box">
+      <h2>Calcula tu Sistema Solar Paso a Paso</h2>
+      <div class="form-grid">
+        <div>
+          <label for="watts">Consumo de equipos (Watts / W)</label>
+          <input type="number" id="watts" value="300" min="10" step="10">
+        </div>
+        <div>
+          <label for="hours">Horas de uso al día</label>
+          <input type="number" id="hours" value="6" min="1" max="24" step="0.5">
+        </div>
+        <div>
+          <label for="sunHours">Horas pico solar (HSP)</label>
+          <input type="number" id="sunHours" value="4.5" min="2" max="8" step="0.1">
+        </div>
+        <div>
+          <label for="autonomy">Días de autonomía (respaldo)</label>
+          <select id="autonomy">
+            <option value="1" selected>1 día</option>
+            <option value="2">2 días</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn" onclick="calcularSolar()">Calcular Sistema Solar</button>
+
+      <div id="results" class="results">
+        <p>⚡ Consumo diario estimado: <span id="resWh" class="highlight"></span></p>
+        <p>☀️ Potencia solar recomendada (con margen de pérdidas): <span id="resPanels" class="highlight"></span></p>
+        <p>🔋 Capacidad de batería estimada (a 12V): <span id="resBattery" class="highlight"></span></p>
+        <p>🔌 Inversor mínimo sugerido: <span id="resInverter" class="highlight"></span></p>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Guía Rápida para Dimensionar tu Energía Solar</h2>
+      <p style="margin-bottom: 10px; color: #cbd5e1;">Un buen dimensionamiento solar no consiste solo en sumar watts: debes considerar las pérdidas por calor, eficiencia del inversor, profundidad de descarga de las baterías y las horas reales de sol disponibles en tu zona.</p>
+      <p style="color: #cbd5e1;">Si necesitas revisar la carga de equipos inductivos (como refrigeradores, bombas o motores) o ajustar tu presupuesto exacto, puedes solicitar una revisión técnica personalizada.</p>
+    </section>
+
+    <section class="box advisory-center">
+      <h2>Asesoría Técnica Solar Personalizada ($55 USD)</h2>
+      <p style="color: #cbd5e1; max-width: 680px; margin: 0 auto 12px;">Recibe una revisión detallada de tus cargas, recomendación de equipos compatibles y configuración segura mediante pago anónimo con QvaPay (<strong>pacpumremedioszjdp436</strong>).</p>
+
+      <a href="https://qvapay.com/payme/pacpumremedioszjdp436" target="_blank" rel="noopener" class="btn-pay">Pagar Asesoría con QvaPay</a>
+
+      <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://qvapay.com/payme/pacpumremedioszjdp436" alt="Código QR de pago QvaPay para asesoría solar">
+    </section>
+
+    <footer>
+      <p>© 2026 Calculadora Solar Fotovoltaica • Valores orientativos de dimensionamiento</p>
+    </footer>
+  </div>
+
+  <script>
+    function calcularSolar() {
+      const watts = parseFloat(document.getElementById('watts').value) || 0;
+      const hours = parseFloat(document.getElementById('hours').value) || 0;
+      const sunHours = parseFloat(document.getElementById('sunHours').value) || 4.5;
+      const autonomy = parseFloat(document.getElementById('autonomy').value) || 1;
+
+      if (watts <= 0 || hours <= 0) return;
+
+      const whDia = watts * hours;
+      // Margen del 25% por pérdidas del sistema
+      const whConMargen = whDia * 1.25;
+      const wattsPaneles = Math.ceil(whConMargen / sunHours);
+
+      // Batería estimada a 12V considerando 50% de descarga segura
+      const ahBateria = Math.ceil((whDia * autonomy) / (12 * 0.5));
+
+      // Inversor con margen de arranque del 30%
+      const wattsInversor = Math.ceil(watts * 1.3);
+
+      document.getElementById('resWh').textContent = Math.round(whDia) + ' Wh/día';
+      document.getElementById('resPanels').textContent = wattsPaneles + ' W en paneles solares';
+      document.getElementById('resBattery').textContent = ahBateria + ' Ah (a 12V, uso seguro)';
+      document.getElementById('resInverter').textContent = wattsInversor + ' W (mínimo recomendado)';
+      document.getElementById('results').style.display = 'block';
+    }
+  </script>
 </body>
 </html>
