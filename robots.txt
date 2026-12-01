@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solarcuba2026.github.io/solar-cuba/sitemap.xml
